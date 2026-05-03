@@ -1,6 +1,6 @@
 # Codex Pets
 
-A small collection of custom pets for Codex.
+A small farm of custom pets for Codex.
 
 ## Pets
 
