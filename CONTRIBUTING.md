@@ -1,16 +1,17 @@
 # Contributing Pets
 
-Thanks for helping grow the Codex Pets farm. This repo is for custom Codex pets that other people can download, install, and use.
+Thanks for helping grow the Codex Pets farm. This repo is for custom Codex pets and avatars that other people can download, install, and use.
 
 ## How To Contribute
 
 1. Fork this repo.
 2. Create a new branch for your pet.
 3. Add your pet under `pets/<pet-id>/`.
-4. Add a preview image under `previews/` if you have one.
-5. Add a ready-to-install zip under `dist/` if you want users to download one file.
-6. Update the root `README.md` pet table.
-7. Open a pull request.
+4. Add an avatar version under `avatars/<avatar-id>/` if it should work in the Codex VS Code extension.
+5. Add a preview image under `previews/` if you have one.
+6. Add a ready-to-install zip under `dist/` if you want users to download one file.
+7. Update the root `README.md` pet table.
+8. Open a pull request.
 
 ## Folder Structure
 
@@ -19,6 +20,15 @@ Each pet gets its own folder:
 ```text
 pets/<pet-id>/
   pet.json
+  spritesheet.webp
+  README.md
+```
+
+VS Code avatars use a parallel folder:
+
+```text
+avatars/<avatar-id>/
+  avatar.json
   spritesheet.webp
   README.md
 ```
@@ -38,6 +48,16 @@ If you include a zip, it should unzip into the pet folder itself:
 bolt-codex-pet.zip
   bolt/
     pet.json
+    spritesheet.webp
+    README.md
+```
+
+VS Code avatar zips should unzip into the avatar folder itself:
+
+```text
+bolt-codex-avatar.zip
+  bolt/
+    avatar.json
     spritesheet.webp
     README.md
 ```
@@ -70,9 +90,22 @@ Requirements:
 - `description` should be short and suitable for public display.
 - `spritesheetPath` should normally be `spritesheet.webp`.
 
+## avatar.json Format
+
+VS Code custom avatars use the same metadata shape, but the file must be named `avatar.json` and live under `~/.codex/avatars/<avatar-id>/`.
+
+```json
+{
+  "id": "your-avatar-id",
+  "displayName": "Your Avatar Name",
+  "description": "A short one-sentence description.",
+  "spritesheetPath": "spritesheet.webp"
+}
+```
+
 ## Spritesheet Requirements
 
-The spritesheet must be Codex-compatible:
+The spritesheet must be Codex-compatible. These requirements apply to both pets and avatars:
 
 - File name: `spritesheet.webp`
 - Size: `1536x1872`
@@ -115,6 +148,14 @@ Restart Codex.
 Select the pet from Codex -> Settings -> Appearance -> Pets -> Custom Pets.
 ```
 
+VS Code avatar install instructions:
+
+```text
+Copy this folder into ~/.codex/avatars/<avatar-id>/
+Restart VS Code or refresh custom avatars.
+Select the avatar from Codex extension -> Settings -> Appearance -> Avatar -> Custom avatars.
+```
+
 ## Preview Images
 
 Preview images are encouraged. Put them in `previews/` and link them from the root README and the pet README.
@@ -151,6 +192,8 @@ Before opening a PR, check:
 
 - The pet has a unique folder under `pets/`.
 - `pet.json` exists and matches the expected format.
+- If included, the avatar has a unique folder under `avatars/`.
+- If included, `avatar.json` exists and matches the expected format.
 - `spritesheet.webp` exists and is `1536x1872`.
 - The spritesheet has transparent background.
 - The pet has a `README.md`.

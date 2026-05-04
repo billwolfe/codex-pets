@@ -1,6 +1,6 @@
 # Codex Pets
 
-A small farm of custom pets for Codex.
+A small farm of custom pets and avatars for Codex.
 
 Want to add a pet? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -40,9 +40,19 @@ dist/bolt-codex-pet.zip
 
 Unzip it and move the `bolt` folder into `~/.codex/pets/`.
 
+For the Codex VS Code extension, use:
+
+```text
+dist/bolt-codex-avatar.zip
+```
+
+Unzip it and move the `bolt` folder into `~/.codex/avatars/`.
+
 ## Pet Format
 
 Each pet folder contains:
 
 - `pet.json`: pet metadata used by Codex.
 - `spritesheet.webp`: a `1536x1872` transparent spritesheet with 8 columns and 9 action rows.
+
+VS Code avatar folders use the same spritesheet format and metadata shape, but the manifest file is named `avatar.json` and lives under `~/.codex/avatars/<avatar-id>/`.
