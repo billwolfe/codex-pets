@@ -112,7 +112,7 @@ Basic install instructions:
 ```text
 Copy this folder into ~/.codex/pets/<pet-id>/
 Restart Codex.
-Select the pet from Codex -> Settings -> Personalization -> Pets -> Custom Pets.
+Select the pet from Codex -> Settings -> Appearance -> Pets -> Custom Pets.
 ```
 
 ## Preview Images
