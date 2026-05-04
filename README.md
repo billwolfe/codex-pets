@@ -2,6 +2,8 @@
 
 A small farm of custom pets for Codex.
 
+Want to add a pet? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Pets
 
 | Pet | Description | Install folder |
